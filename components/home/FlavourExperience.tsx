@@ -2,18 +2,9 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { FLAVOURS } from "@/lib/data";
 import SectionHeading from "@/components/shared/SectionHeading";
-
-const gradientMap: Record<string, string> = {
-  litchi:     "linear-gradient(145deg, #FF69B4, #FF1493)",
-  strawberry: "linear-gradient(145deg, #FF5555, #CC0000)",
-  blueberry:  "linear-gradient(145deg, #8B5CF6, #4C1D95)",
-  mango:      "linear-gradient(145deg, #F59E0B, #D97706)",
-  pineapple:  "linear-gradient(145deg, #EAB308, #16A34A)",
-  guava:      "linear-gradient(145deg, #84CC16, #15803D)",
-  grapes:     "linear-gradient(145deg, #A855F7, #4338CA)",
-};
 
 export default function FlavourExperience() {
   return (
@@ -36,30 +27,29 @@ export default function FlavourExperience() {
               transition={{ duration: 0.4, delay: i * 0.07 }}
               whileHover={{ scale: 1.05, y: -6 }}
               className="group relative rounded-2xl overflow-hidden cursor-pointer"
-              style={{
-                background: gradientMap[f.id] || "linear-gradient(145deg, #FF6B00, #FFB703)",
-                aspectRatio: "1",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.12)",
-              }}
+              style={{ aspectRatio: "1", boxShadow: "0 4px 20px rgba(0,0,0,0.12)", background: "#FBF6EC" }}
             >
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
+              {/* Real product photo */}
+              <Image
+                src={(f as any).photo}
+                alt={`Tushti ${f.name} Juice`}
+                fill
+                quality={85}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
+                className="object-cover group-hover:scale-110 transition-transform duration-500"
+              />
 
-              {/* Pattern */}
-              <div className="absolute inset-0 opacity-10"
-                style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
+              {/* Gradient scrim for legible label */}
+              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.65) 100%)" }} />
 
-              <div className="relative h-full flex flex-col items-center justify-center p-4 text-center">
-                <div className="text-5xl sm:text-6xl mb-3 group-hover:scale-125 group-hover:-translate-y-2 transition-transform duration-300 drop-shadow-lg">
-                  {f.emoji}
-                </div>
-                <h3 className="text-white font-black text-base sm:text-lg" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.2)" }}>
+              <div className="absolute inset-x-0 bottom-0 p-4 text-center">
+                <h3 className="text-white font-black text-base sm:text-lg" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
                   {f.name}
                 </h3>
-                <div className="flex flex-wrap gap-1 justify-center mt-2 opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-300">
+                <div className="flex flex-wrap gap-1 justify-center mt-2 max-h-0 overflow-hidden group-hover:max-h-12 opacity-0 group-hover:opacity-100 transition-all duration-300">
                   {f.tasteProfile.map((tag) => (
                     <span key={tag} className="px-2 py-0.5 rounded-full text-white text-[10px] font-semibold"
-                      style={{ background: "rgba(255,255,255,0.25)" }}>
+                      style={{ background: "rgba(255,255,255,0.25)", backdropFilter: "blur(4px)" }}>
                       {tag}
                     </span>
                   ))}

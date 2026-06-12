@@ -1,8 +1,9 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Sparkles } from "lucide-react";
 import FloatingBubbles from "@/components/shared/FloatingBubbles";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
@@ -16,37 +17,93 @@ const floatingFruits = [
   { emoji: "🍇", top: "42%",  left: "3%",   delay: "3s",   size: "text-3xl", anim: "animate-float-slow" },
 ];
 
-function BottleIllustration() {
+const heroShots = [
+  { src: "/products/pineapple-studio.jpg", name: "Pineapple Juice", color: "#E8C20B" },
+  { src: "/products/mango-studio.jpg", name: "Mango Juice", color: "#FBB034" },
+  { src: "/products/strawberry-studio.jpg", name: "Strawberry Juice", color: "#FF4D5E" },
+  { src: "/products/guava-studio.jpg", name: "Guava Juice", color: "#F2849E" },
+  { src: "/products/blueberry-studio.jpg", name: "Blueberry Juice", color: "#7C5CD6" },
+  { src: "/products/grape-studio.jpg", name: "Grape Juice", color: "#9B6BD6" },
+  { src: "/products/litchi-studio.jpg", name: "Litchi Juice", color: "#F06FA8" },
+];
+
+function BottleShowcase() {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setIdx((i) => (i + 1) % heroShots.length), 3200);
+    return () => clearInterval(t);
+  }, []);
+
+  const active = heroShots[idx];
+
   return (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="relative animate-float-slow w-full max-w-[520px]">
-        {/* Real product photo — landscape studio shot, matched aspect for sharpness */}
+    <div className="w-full flex flex-col items-center">
+      <div className="relative w-full max-w-[600px] animate-float-slow">
+        {/* Glow keyed to current flavour */}
         <div
-          className="relative rounded-[24px] overflow-hidden"
-          style={{
-            aspectRatio: "2816 / 1536",
-            boxShadow: "0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,183,3,0.3)",
-            border: "3px solid rgba(255,183,3,0.4)",
-          }}
+          className="absolute -inset-6 rounded-[40px] blur-3xl transition-colors duration-700"
+          style={{ background: `radial-gradient(circle, ${active.color}55, transparent 70%)` }}
+        />
+
+        {/* Image frame */}
+        <div
+          className="relative rounded-[28px] overflow-hidden"
+          style={{ aspectRatio: "2816 / 1536", boxShadow: "0 40px 80px rgba(0,0,0,0.55)", border: "1px solid rgba(255,255,255,0.12)" }}
         >
-          <Image
-            src="/products/pineapple-studio.jpg"
-            alt="Tushti Pineapple Juice — real product bottle"
-            width={1600}
-            height={873}
-            priority
-            quality={95}
-            sizes="(max-width: 1024px) 95vw, 560px"
-            className="object-cover w-full h-full"
+          <AnimatePresence mode="popLayout">
+            <motion.div
+              key={active.src}
+              initial={{ opacity: 0, scale: 1.06 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={active.src}
+                alt={`Tushti ${active.name} — real product bottle`}
+                fill
+                priority
+                quality={95}
+                sizes="(max-width: 1024px) 95vw, 600px"
+                className="object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
+          <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, transparent 40%)" }} />
+        </div>
+
+        {/* Caption badge */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={active.name}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.4 }}
+            className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full text-white text-sm font-bold whitespace-nowrap"
+            style={{ background: "linear-gradient(135deg, #FF6B00, #FFB703)", boxShadow: "0 8px 28px rgba(255,107,0,0.45)" }}
+          >
+            {active.name}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Dots */}
+      <div className="flex gap-2 mt-8">
+        {heroShots.map((s, i) => (
+          <button
+            key={s.name}
+            onClick={() => setIdx(i)}
+            aria-label={`Show ${s.name}`}
+            className="h-2 rounded-full transition-all duration-300"
+            style={{
+              width: i === idx ? 22 : 8,
+              background: i === idx ? active.color : "rgba(255,255,255,0.25)",
+            }}
           />
-          {/* glass shine */}
-          <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, transparent 38%)" }} />
-        </div>
-        {/* caption badge */}
-        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-white text-xs font-bold whitespace-nowrap"
-          style={{ background: "linear-gradient(135deg, #FF6B00, #FFB703)", boxShadow: "0 8px 24px rgba(255,107,0,0.4)" }}>
-          Real Fruit Juice · 7 Flavours
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -159,29 +216,8 @@ export default function HeroSection() {
           transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
           className="flex-1 flex items-center justify-center relative"
         >
-          <div className="relative w-full max-w-[520px] flex items-center justify-center">
-            {/* Glow ring */}
-            <div
-              className="absolute inset-0 rounded-full blur-3xl animate-pulse-slow"
-              style={{ background: "radial-gradient(circle, rgba(255,107,0,0.25), rgba(255,183,3,0.15), transparent 70%)" }}
-            />
-
-            <BottleIllustration />
-
-            {/* Floating flavour pills */}
-            {[
-              { label: "Mango", pos: { top: "-6%", left: "2%" }, delay: "0.5s" },
-              { label: "Litchi", pos: { top: "10%", right: "-4%" }, delay: "1.5s" },
-              { label: "Grapes", pos: { bottom: "6%", left: "-3%" }, delay: "2.5s" },
-            ].map((b) => (
-              <div
-                key={b.label}
-                className="absolute glass rounded-full px-3.5 py-1.5 text-white text-xs font-bold shadow-xl animate-float-delayed"
-                style={{ ...b.pos, animationDelay: b.delay, border: "1px solid rgba(255,183,3,0.4)" }}
-              >
-                {b.label}
-              </div>
-            ))}
+          <div className="relative w-full flex items-center justify-center">
+            <BottleShowcase />
           </div>
         </motion.div>
       </div>

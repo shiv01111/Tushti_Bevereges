@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { FLAVOURS } from "@/lib/data";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
@@ -50,12 +51,18 @@ export default function FlavoursPage() {
                 variants={fadeInUp}
                 className={`group flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 min-h-[280px]`}
               >
-                {/* Colour panel */}
-                <div className={`relative flex-1 bg-gradient-to-br ${f.gradient} flex flex-col items-center justify-center p-10`}>
-                  <div className="text-8xl mb-4 group-hover:scale-125 transition-transform duration-500 drop-shadow-2xl">
-                    {f.emoji}
-                  </div>
-                  <h2 className="text-white font-bold text-4xl">{f.name}</h2>
+                {/* Product photo panel */}
+                <div className="relative flex-1 min-h-[260px] overflow-hidden" style={{ background: "#FBF6EC" }}>
+                  <Image
+                    src={(f as any).photo}
+                    alt={`Tushti ${f.name} Juice bottle`}
+                    fill
+                    quality={88}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />
+                  <h2 className="absolute bottom-6 left-6 text-white font-bold text-4xl" style={{ textShadow: "0 2px 10px rgba(0,0,0,0.4)" }}>{f.name}</h2>
                 </div>
 
                 {/* Info panel */}

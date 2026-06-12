@@ -28,9 +28,10 @@ const galleryItems = [
   ...FLAVOURS.map((f) => ({
     id: `f-${f.id}`,
     tab: "Flavours",
-    title: `${f.name} Flavour`,
+    title: `${f.name} Juice`,
     emoji: f.emoji,
     gradient: f.gradient,
+    photo: (f as any).photo as string | undefined,
     desc: `Taste profile: ${f.tasteProfile.join(", ")}`,
   })),
   ...["Launch Event", "Retailer Meet", "Distributor Summit", "Product Tasting"].map((t, i) => ({
@@ -128,11 +129,21 @@ export default function GalleryPage() {
                   onClick={() => setLightbox(item)}
                   className={`group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-gradient-to-br ${item.gradient}`}
                 >
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-                  <div className="flex flex-col items-center justify-center h-full p-4 text-center">
-                    <div className="text-5xl mb-3 group-hover:scale-125 transition-transform duration-300">{item.emoji}</div>
-                    <span className="text-white font-semibold text-sm drop-shadow">{item.title}</span>
-                  </div>
+                  {(item as any).photo ? (
+                    <>
+                      <Image src={(item as any).photo} alt={`Tushti ${item.title}`} fill quality={85} sizes="(max-width:768px) 50vw, 300px" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.6) 100%)" }} />
+                      <span className="absolute bottom-3 left-3 text-white font-semibold text-sm drop-shadow">{item.title}</span>
+                    </>
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                      <div className="flex flex-col items-center justify-center h-full p-4 text-center">
+                        <div className="text-5xl mb-3 group-hover:scale-125 transition-transform duration-300">{item.emoji}</div>
+                        <span className="text-white font-semibold text-sm drop-shadow">{item.title}</span>
+                      </div>
+                    </>
+                  )}
                 </motion.div>
               ))}
             </motion.div>
@@ -157,10 +168,18 @@ export default function GalleryPage() {
               onClick={(e) => e.stopPropagation()}
               className={`relative w-full max-w-md rounded-3xl overflow-hidden bg-gradient-to-br ${lightbox.gradient} p-1`}
             >
-              <div className="bg-white rounded-[calc(1.5rem-4px)] p-8 text-center">
-                <div className="text-8xl mb-4">{lightbox.emoji}</div>
-                <h3 className="text-2xl font-bold text-dark mb-2">{lightbox.title}</h3>
-                <p className="text-gray-500">{lightbox.desc}</p>
+              <div className="bg-white rounded-[calc(1.5rem-4px)] overflow-hidden text-center">
+                {(lightbox as any).photo ? (
+                  <div className="relative w-full" style={{ aspectRatio: "2816 / 1536", background: "#FBF6EC" }}>
+                    <Image src={(lightbox as any).photo} alt={`Tushti ${lightbox.title}`} fill quality={90} sizes="450px" className="object-cover" />
+                  </div>
+                ) : (
+                  <div className="text-8xl pt-8">{lightbox.emoji}</div>
+                )}
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-dark mb-2">{lightbox.title}</h3>
+                  <p className="text-gray-500">{lightbox.desc}</p>
+                </div>
               </div>
               <button
                 onClick={() => setLightbox(null)}
