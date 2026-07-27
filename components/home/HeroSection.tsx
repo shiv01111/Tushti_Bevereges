@@ -14,7 +14,7 @@ const floatingFruits = [
   { emoji: "🍍", bottom: "28%", left: "5%", delay: "2.4s", size: "text-4xl", anim: "animate-float-slow" },
   { emoji: "🫐", top: "58%",  right: "7%",  delay: "0.6s", size: "text-3xl", anim: "animate-float" },
   { emoji: "🍈", bottom: "22%", right: "14%", delay: "1.8s", size: "text-5xl", anim: "animate-float-delayed" },
-  { emoji: "🍇", top: "42%",  left: "3%",   delay: "3s",   size: "text-3xl", anim: "animate-float-slow" },
+  { emoji: "🔮", top: "42%",  left: "3%",   delay: "3s",   size: "text-3xl", anim: "animate-float-slow" },
 ];
 
 const heroShots = [
@@ -23,7 +23,7 @@ const heroShots = [
   { src: "/products/strawberry-studio.jpg", name: "Strawberry Juice", color: "#FF4D5E" },
   { src: "/products/guava-studio.jpg", name: "Guava Juice", color: "#F2849E" },
   { src: "/products/blueberry-studio.jpg", name: "Blueberry Juice", color: "#7C5CD6" },
-  { src: "/products/grape-studio.jpg", name: "Grape Juice", color: "#9B6BD6" },
+  { src: "/products/jamun-studio.jpg", name: "Jamun Juice", color: "#5B2C6F" },
   { src: "/products/litchi-studio.jpg", name: "Litchi Juice", color: "#F06FA8" },
 ];
 

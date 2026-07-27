@@ -58,8 +58,8 @@ public/products/        Real product photography: <flavour>-studio.jpg (+ duo-st
 - It is **"Juice"**, never "Drink".
 - Colors: primary `#FF6B00`, secondary `#FFB703`, accent `#00C853`, dark `#111827`;
   premium cream `#FBF6EC` and gold `#C9A227` accents echo the real label.
-- 7 flavours: Litchi, Strawberry, Blueberry, Mango, Pineapple, Guava (pink), Grapes.
-  Categories: **Tropical** (litchi, mango, pineapple, guava) · **Berry** (strawberry, blueberry, grapes).
+- 7 flavours: Litchi, Strawberry, Blueberry, Mango, Pineapple, Guava (pink), Jamun.
+  Categories: **Tropical** (litchi, mango, pineapple, guava) · **Berry** (strawberry, blueberry, jamun).
 - Contact: +91 6356396104 · Somnath 2, Street No.7, Raiya Road, Rajkot, Gujarat 360007.
 - All 7 flavours have a real studio photo at `public/products/<flavour>-studio.jpg`
   (landscape ~1600×873). To add/replace one: drop the JPG in and set `photo:` in `lib/data.ts`.

@@ -53,7 +53,16 @@ export default function ContactForm() {
         </div>
         <div>
           <label className="block text-sm font-medium text-dark mb-1.5">Mobile *</label>
-          <input {...register("mobile")} placeholder="10-digit mobile" className="w-full px-4 py-3 rounded-xl border border-gray-200 text-dark placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm" />
+          <input
+            {...register("mobile")}
+            type="tel"
+            maxLength={10}
+            placeholder="10-digit mobile"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-dark placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
+            onInput={(e) => {
+              e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "").slice(0, 10);
+            }}
+          />
           {errors.mobile && <p className="text-red-500 text-xs mt-1">{errors.mobile.message}</p>}
         </div>
       </div>

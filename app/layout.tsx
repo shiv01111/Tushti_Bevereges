@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Tushti Beverages",
   },
   description:
-    "Tushti — Real Fruit. Real Taste. Premium fruit beverages with Nata De Coco. Available in Litchi, Mango, Strawberry, Blueberry, Pineapple, Guava & Grapes. Made in Rajkot, Gujarat, India.",
+    "Tushti — Real Fruit. Real Taste. Premium fruit beverages with Nata De Coco. Available in Litchi, Mango, Strawberry, Blueberry, Pineapple, Guava & Jamun. Made in Rajkot, Gujarat, India.",
   keywords: [
     "Tushti Beverages",
     "Fruit Drink Rajkot",

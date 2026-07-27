@@ -10,7 +10,7 @@ const realPhotos = [
   { id: "rp-1", src: "/products/pineapple-studio.jpg", title: "Pineapple Juice" },
   { id: "rp-2", src: "/products/mango-studio.jpg", title: "Mango Juice" },
   { id: "rp-3", src: "/products/guava-studio.jpg", title: "Guava Juice" },
-  { id: "rp-4", src: "/products/grape-studio.jpg", title: "Grape Juice" },
+  { id: "rp-4", src: "/products/jamun-studio.jpg", title: "Jamun Juice" },
   { id: "rp-5", src: "/products/litchi-studio.jpg", title: "Litchi Juice" },
   { id: "rp-6", src: "/products/strawberry-studio.jpg", title: "Strawberry Juice" },
   { id: "rp-7", src: "/products/blueberry-studio.jpg", title: "Blueberry Juice" },

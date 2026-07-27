@@ -22,7 +22,7 @@ const businessLinks = [
 
 const products = [
   "Litchi Juice", "Strawberry Juice", "Mango Juice",
-  "Blueberry Juice", "Pineapple Juice", "Guava Juice", "Grapes Juice",
+  "Blueberry Juice", "Pineapple Juice", "Guava Juice", "Jamun Juice",
 ];
 
 const socials = [

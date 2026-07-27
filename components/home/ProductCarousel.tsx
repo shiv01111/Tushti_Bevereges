@@ -14,7 +14,7 @@ const gradientMap: Record<string, { from: string; to: string }> = {
   mango:       { from: "#F59E0B", to: "#D97706" },
   pineapple:   { from: "#EAB308", to: "#16A34A" },
   guava:       { from: "#84CC16", to: "#15803D" },
-  grapes:      { from: "#8B5CF6", to: "#4338CA" },
+  jamun:       { from: "#5B2C6F", to: "#3B1847" },
 };
 
 export default function ProductCarousel() {

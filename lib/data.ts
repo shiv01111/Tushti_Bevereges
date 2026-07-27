@@ -84,17 +84,17 @@ export const FLAVOURS = [
     category: "Tropical",
   },
   {
-    id: "grapes",
-    name: "Grapes",
-    emoji: "🍇",
-    color: "#9B6BD6",
-    dark: "#6B3FB5",
-    gradient: "from-purple-500 to-indigo-600",
+    id: "jamun",
+    name: "Jamun",
+    emoji: "🫐",
+    color: "#5B2C6F",
+    dark: "#3B1847",
+    gradient: "from-purple-700 to-indigo-900",
     bgLight: "bg-purple-50",
-    description: "Deep purple grape flavour with natural sweetness",
-    tasteProfile: ["Sweet", "Deep", "Smooth"],
-    hex: "#9B6BD6",
-    photo: "/products/grape-studio.jpg",
+    description: "Rich desi jamun (black plum) flavour with a tangy-sweet tropical twist",
+    tasteProfile: ["Tangy", "Rich", "Desi Special"],
+    hex: "#5B2C6F",
+    photo: "/products/jamun-studio.jpg",
     category: "Berry",
   },
 ];
@@ -164,7 +164,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: "What flavors are available?",
-    a: "Tushti is available in 7 amazing flavours: Litchi, Strawberry, Blueberry, Mango, Pineapple, Guava, and Grapes. All flavours are available in both 160ml and 250ml pack sizes.",
+    a: "Tushti is available in 7 amazing flavours: Litchi, Strawberry, Blueberry, Mango, Pineapple, Guava, and Jamun. All flavours are available in both 160ml and 250ml pack sizes.",
   },
   {
     q: "Where can I buy Tushti?",
