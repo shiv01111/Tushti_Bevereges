@@ -10,13 +10,20 @@
  */
 export type LeadType = "distributor" | "retailer" | "contact";
 
+const DEFAULT_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbzba7C9mrhRrQQvkgEBVXV2mF6psfQxUHOV4y2BCujE8v_u-8OWSHNH_7pfuLlGAtuJ_Q/exec";
+
 export async function forwardToSheet(
   type: LeadType,
   data: Record<string, unknown>
 ): Promise<{ ok: boolean; reason?: string }> {
-  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  const envUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  const url =
+    envUrl && !envUrl.includes("REPLACE_WITH_YOUR_DEPLOYMENT_ID")
+      ? envUrl
+      : DEFAULT_WEBHOOK_URL;
 
-  if (!url || url.includes("REPLACE_WITH_YOUR_DEPLOYMENT_ID")) {
+  if (!url) {
     console.warn(
       `[sheets] GOOGLE_SHEET_WEBHOOK_URL not configured in environment — logging ${type} submission only:`,
       data
