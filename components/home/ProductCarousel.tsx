@@ -106,7 +106,7 @@ export default function ProductCarousel() {
                   <div className="mt-auto flex gap-2">
                     <span className="px-3 py-1 rounded-full text-white text-xs font-bold"
                       style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.25)" }}>
-                      160ml · ₹10
+                      125ml · ₹10
                     </span>
                     <span className="px-3 py-1 rounded-full text-white text-xs font-bold"
                       style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.25)" }}>

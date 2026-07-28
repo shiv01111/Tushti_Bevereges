@@ -102,7 +102,7 @@ export const FLAVOURS = [
 export const PACK_SIZES = [
   {
     price: "₹10",
-    volume: "160ml",
+    volume: "125ml",
     label: "Mini Pack",
     desc: "Perfect for kids & on-the-go",
     color: "from-orange-400 to-amber-500",
@@ -164,7 +164,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: "What flavors are available?",
-    a: "Tushti is available in 7 amazing flavours: Litchi, Strawberry, Blueberry, Mango, Pineapple, Guava, and Jamun. All flavours are available in both 160ml and 250ml pack sizes.",
+    a: "Tushti is available in 7 amazing flavours: Litchi, Strawberry, Blueberry, Mango, Pineapple, Guava, and Jamun. All flavours are available in both 125ml and 250ml pack sizes.",
   },
   {
     q: "Where can I buy Tushti?",
@@ -176,7 +176,7 @@ export const FAQS = [
   },
   {
     q: "What sizes are available?",
-    a: "Tushti comes in two convenient sizes: 160ml pack (₹10) — perfect for kids and on-the-go refreshment, and 250ml pack (₹20) — ideal for families and a fuller refreshment experience.",
+    a: "Tushti comes in two convenient sizes: 125ml pack (₹10) — perfect for kids and on-the-go refreshment, and 250ml pack (₹20) — ideal for families and a fuller refreshment experience.",
   },
   {
     q: "Is it made with real fruit ingredients?",

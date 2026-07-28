@@ -6,7 +6,7 @@ Guidance for any AI assistant (or developer) working on this project.
 
 Marketing website for **Tushti** (by **Tushit Beverages**, Rajkot, Gujarat, India) —
 a premium fruit **juice** brand with Nata De Coco. 7 flavours, two pack sizes
-(₹10 / 160ml, ₹20 / 250ml). Goal: a national-brand-quality, mobile-first site.
+(₹10 / 125ml, ₹20 / 250ml). Goal: a national-brand-quality, mobile-first site.
 
 ## Tech stack
 

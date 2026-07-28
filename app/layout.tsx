@@ -18,6 +18,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tushti.in"),
   title: {
     default: "Tushti Beverages | Premium Fruit Drink with Nata De Coco | Rajkot, Gujarat",
     template: "%s | Tushti Beverages",

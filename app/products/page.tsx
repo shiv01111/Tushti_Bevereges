@@ -104,7 +104,7 @@ export default function ProductsPage() {
                   <p className="text-gray-500 text-sm mb-4 leading-relaxed">{f.description}</p>
 
                   <div className="flex gap-2 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-orange-50 text-primary text-xs font-semibold">160ml • ₹10</span>
+                    <span className="px-3 py-1 rounded-full bg-orange-50 text-primary text-xs font-semibold">125ml • ₹10</span>
                     <span className="px-3 py-1 rounded-full bg-orange-50 text-primary text-xs font-semibold">250ml • ₹20</span>
                   </div>
 

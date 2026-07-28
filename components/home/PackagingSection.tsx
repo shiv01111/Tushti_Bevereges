@@ -60,7 +60,7 @@ export default function PackagingSection() {
                 <div className="relative w-full rounded-2xl overflow-hidden" style={{ height: 240, background: "#FBF6EC", boxShadow: "0 16px 40px rgba(0,0,0,0.35)" }}>
                   <Image
                     src={i === 0 ? "/products/pineapple-studio.jpg" : "/products/guava-studio.jpg"}
-                    alt={i === 0 ? "Tushti Pineapple Juice 160ml" : "Tushti Guava Juice 250ml"}
+                    alt={i === 0 ? "Tushti Pineapple Juice 125ml" : "Tushti Guava Juice 250ml"}
                     fill
                     quality={88}
                     sizes="(max-width:768px) 90vw, 420px"

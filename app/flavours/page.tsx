@@ -82,7 +82,7 @@ export default function FlavoursPage() {
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col">
                       <span className="text-2xl font-bold text-dark">₹10</span>
-                      <span className="text-gray-400 text-sm">160ml Pack</span>
+                      <span className="text-gray-400 text-sm">125ml Pack</span>
                     </div>
                     <div className="w-px h-10 bg-gray-200" />
                     <div className="flex flex-col">

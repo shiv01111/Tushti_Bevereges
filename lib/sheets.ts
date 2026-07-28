@@ -16,9 +16,9 @@ export async function forwardToSheet(
 ): Promise<{ ok: boolean; reason?: string }> {
   const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
 
-  if (!url) {
+  if (!url || url.includes("REPLACE_WITH_YOUR_DEPLOYMENT_ID")) {
     console.warn(
-      `[sheets] GOOGLE_SHEET_WEBHOOK_URL not configured — logging ${type} submission only:`,
+      `[sheets] GOOGLE_SHEET_WEBHOOK_URL not configured in environment — logging ${type} submission only:`,
       data
     );
     return { ok: false, reason: "not-configured" };
@@ -32,7 +32,30 @@ export async function forwardToSheet(
       // Apps Script responds with a redirect to googleusercontent.com; follow it.
       redirect: "follow",
     });
-    return { ok: res.ok };
+
+    if (!res.ok) {
+      console.error(`[sheets] Apps script HTTP error ${res.status}:`, res.statusText);
+      return { ok: false, reason: `http-${res.status}` };
+    }
+
+    const text = await res.text();
+    try {
+      const json = JSON.parse(text);
+      if (!json.ok) {
+        console.error("[sheets] Apps script returned error:", json.error);
+        return { ok: false, reason: json.error || "apps-script-error" };
+      }
+    } catch {
+      if (text.includes("<!DOCTYPE html>") || text.includes("<html")) {
+        console.error(
+          "[sheets] Received HTML instead of JSON from Apps Script. " +
+          "Please verify that 'Who has access' is set to 'Anyone' in your Google Apps Script deployment settings."
+        );
+        return { ok: false, reason: "permission-denied-or-html-response" };
+      }
+    }
+
+    return { ok: true };
   } catch (err) {
     console.error("[sheets] Failed to forward submission:", err);
     return { ok: false, reason: "request-failed" };

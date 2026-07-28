@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["framer-motion", "lucide-react"],
   },
+  // Allow local network IP access for testing on mobile devices
+  allowedDevOrigins: ["localhost:3000", "10.201.128.93", "*.local"],
 };
 
 export default nextConfig;
